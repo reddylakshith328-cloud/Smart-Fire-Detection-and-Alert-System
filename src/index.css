@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+/* ============================================================
+   IGNITION — Smart Fire Detection & Alert System
+   Visual system: futuristic fire-safety command center
+   ============================================================ */
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono",
+    "Cascadia Code", Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --color-ink: #03060c;
+  --color-navy: #070c16;
+  --color-navy2: #0a1120;
+  --color-panel: #0c1424;
+  --color-panel2: #101a2e;
+  --color-line: #1a2740;
+  --color-line2: #24344f;
+
+  /* Text */
+  --color-steel: #8ea0bd;
+  --color-silver: #d3dced;
+
+  /* Semantic accents */
+  --color-signal: #22d3ee; /* electric cyan — telemetry / data */
+  --color-signal-dim: #0e7490;
+  --color-controller: #5b9cff; /* cool blue — controller / firmware */
+  --color-warn: #f5a524; /* amber — WARNING */
+  --color-alert: #ff4d4d; /* red — FIRE */
+  --color-alert-deep: #d32020;
+  --color-ok: #35d399; /* restrained green — NORMAL */
+  --color-cloud: #a78bfa; /* violet — IoT / cloud */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-ink);
+    color: var(--color-silver);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: #001218;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ---------- Panels & surfaces ---------- */
+.panel {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 26, 46, 0.82),
+    rgba(9, 15, 28, 0.9)
+  );
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+}
+.panel-flat {
+  background: rgba(10, 17, 32, 0.7);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+.hairline {
+  border: 1px solid var(--color-line);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line2);
+  background: rgba(12, 20, 36, 0.7);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Technical grid background ---------- */
+.grid-floor {
+  background-image: linear-gradient(
+      to right,
+      rgba(34, 211, 238, 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(34, 211, 238, 0.055) 1px,
+      transparent 1px
+    );
+  background-size: 44px 44px;
+}
+.grid-floor-fine {
+  background-image: linear-gradient(
+      to right,
+      rgba(91, 156, 255, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(91, 156, 255, 0.05) 1px,
+      transparent 1px
+    );
+  background-size: 16px 16px;
+}
+
+/* radial vignette used behind hero */
+.vignette {
+  background: radial-gradient(
+      120% 90% at 50% -10%,
+      rgba(34, 211, 238, 0.12),
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 70% at 85% 110%,
+      rgba(167, 139, 250, 0.1),
+      transparent 60%
+    ),
+    radial-gradient(
+      80% 80% at 50% 50%,
+      rgba(255, 77, 77, 0.05),
+      transparent 70%
+    );
+}
+
+/* ---------- Glow helpers ---------- */
+.glow-signal {
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25),
+    0 0 24px -6px rgba(34, 211, 238, 0.5);
+}
+.glow-warn {
+  box-shadow: 0 0 0 1px rgba(245, 165, 36, 0.3),
+    0 0 28px -6px rgba(245, 165, 36, 0.55);
+}
+.glow-alert {
+  box-shadow: 0 0 0 1px rgba(255, 77, 77, 0.35),
+    0 0 34px -4px rgba(255, 77, 77, 0.6);
+}
+.glow-ok {
+  box-shadow: 0 0 0 1px rgba(53, 211, 153, 0.28),
+    0 0 22px -8px rgba(53, 211, 153, 0.5);
+}
+
+/* ---------- Animations ---------- */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+.flow-line {
+  stroke-dasharray: 6 10;
+  animation: flow-dash 2.4s linear infinite;
+}
+.flow-line-fast {
+  stroke-dasharray: 5 8;
+  animation: flow-dash 0.9s linear infinite;
+}
+.flow-line-slow {
+  stroke-dasharray: 4 14;
+  animation: flow-dash 5s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0.15;
+  }
+}
+.blink {
+  animation: blink 1s steps(1, end) infinite;
+}
+.blink-slow {
+  animation: blink 1.6s steps(1, end) infinite;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+.flicker {
+  animation: flicker 0.35s ease-in-out infinite;
+}
+
+@keyframes scan-y {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(1000%);
+  }
+}
+.scanline {
+  animation: scan-y 3.5s linear infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.floaty {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 14s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise-in {
+  animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: sheen 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes boot-bar {
+  from {
+    width: 0%;
+  }
+}
+
+/* ---------- Range slider styling ---------- */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-line2);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-line2);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: var(--color-signal);
+  border: 2px solid #04121a;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+  transition: transform 0.12s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"]::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: var(--color-signal);
+  border: 2px solid #04121a;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+}
+input[type="range"]:disabled::-webkit-slider-thumb {
+  background: var(--color-steel);
+  box-shadow: none;
+}
+
+/* ---------- Scrollbar ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line2) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-line2);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #31456b;
+  background-clip: padding-box;
+}
+
+/* ---------- Utility ---------- */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.text-balance {
+  text-wrap: balance;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .flow-line,
+  .flow-line-fast,
+  .flow-line-slow,
+  .pulse-ring,
+  .blink,
+  .blink-slow,
+  .flicker,
+  .scanline,
+  .floaty,
+  .spin-slow,
+  .sheen::after {
+    animation: none !important;
+  }
+}
